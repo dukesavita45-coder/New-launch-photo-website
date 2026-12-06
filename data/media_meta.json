@@ -1,0 +1,66 @@
+{
+  "traditional_count": 39,
+  "candid_count": 95,
+  "films": [
+    {
+      "id": "ev6C-4IlUzA",
+      "title": "Surender Weds Shalini Highlight",
+      "thumb": "images/films/film-01.jpg",
+      "embed_url": "https://www.youtube.com/embed/ev6C-4IlUzA?rel=0",
+      "watch_url": "https://www.youtube.com/watch?v=ev6C-4IlUzA"
+    },
+    {
+      "id": "qo2qIVLhq2c",
+      "title": "1st Birthday",
+      "thumb": "images/films/film-02.jpg",
+      "embed_url": "https://www.youtube.com/embed/qo2qIVLhq2c?rel=0",
+      "watch_url": "https://www.youtube.com/watch?v=qo2qIVLhq2c"
+    },
+    {
+      "id": "ddb_fSlq9aw",
+      "title": "Bride Teaser",
+      "thumb": "images/films/film-03.jpg",
+      "embed_url": "https://www.youtube.com/embed/ddb_fSlq9aw?rel=0",
+      "watch_url": "https://www.youtube.com/watch?v=ddb_fSlq9aw"
+    },
+    {
+      "id": "hKUkEgeElhg",
+      "title": "Wedding Teaser",
+      "thumb": "images/films/film-04.jpg",
+      "embed_url": "https://www.youtube.com/embed/hKUkEgeElhg?rel=0",
+      "watch_url": "https://www.youtube.com/watch?v=hKUkEgeElhg"
+    },
+    {
+      "id": "NHx6GS6JGdM",
+      "title": "Anbalagan Weds Suganya Teaser",
+      "thumb": "images/films/film-05.jpg",
+      "embed_url": "https://www.youtube.com/embed/NHx6GS6JGdM?rel=0",
+      "watch_url": "https://www.youtube.com/watch?v=NHx6GS6JGdM"
+    },
+    {
+      "id": "AXgOhdgpHVE",
+      "title": "Outdoor Post Wedding",
+      "thumb": "images/films/film-06.jpg",
+      "embed_url": "https://www.youtube.com/embed/AXgOhdgpHVE?rel=0",
+      "watch_url": "https://www.youtube.com/watch?v=AXgOhdgpHVE"
+    }
+  ],
+  "albums": [
+    {
+      "id": "1SmJWj83GuEYShGUMXr48RxNKgl5EP_MV",
+      "title": "Luxury Wedding Album Vol. 1",
+      "thumb": "images/albums/album-01.jpg",
+      "preview_url": "https://drive.google.com/file/d/1SmJWj83GuEYShGUMXr48RxNKgl5EP_MV/preview",
+      "view_url": "https://drive.google.com/file/d/1SmJWj83GuEYShGUMXr48RxNKgl5EP_MV/view"
+    },
+    {
+      "id": "1VbsSA38BY0608kjM4vlC0rqjld08DCCC",
+      "title": "Luxury Wedding Album Vol. 2",
+      "thumb": "images/albums/album-02.jpg",
+      "preview_url": "https://drive.google.com/file/d/1VbsSA38BY0608kjM4vlC0rqjld08DCCC/preview",
+      "view_url": "https://drive.google.com/file/d/1VbsSA38BY0608kjM4vlC0rqjld08DCCC/view"
+    }
+  ],
+  "downloaded": 137,
+  "failed": 6
+}

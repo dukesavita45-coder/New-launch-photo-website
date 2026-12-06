@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pugal Studio – Valappadi | Luxury Wedding Photography &amp; Films</title>
+  <meta name="description" content="Pugal Studio, Valappadi — Luxury South Indian wedding photography, candid storytelling, 4K wedding films, and bespoke album stories. Capture Your Special Moments Beautifully." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Thin Blush-Pink Announcement Bar -->
+  <div class="announcement-bar" role="banner">
+    <div class="container announcement-inner">
+      <span class="ornament-dot" aria-hidden="true">✦</span>
+      <p class="announcement-text">PUGAL STUDIO &bull; VALAPPADI</p>
+      <span class="ornament-dot" aria-hidden="true">✦</span>
+      <a href="tel:+91{{ studio.phone }}" class="announcement-phone">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        {{ studio.phone }}
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Luxury Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand-lockup" aria-label="Pugal Studio Home">
+        <div class="brand-crest">
+          <img src="{{ url_for('static', filename=studio.logo_image) }}" alt="Pugal Studio Crest" class="brand-crest-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">{{ studio.name }}</span>
+          <span class="brand-tagline">{{ studio.tagline }}</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#our-work" class="nav-link">Our Work</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#packages" class="nav-link">Packages</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-gold nav-cta" data-scroll-enquire>ENQUIRE NOW</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Slide Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#our-work" class="mobile-nav-link">Our Work</a></li>
+        <li><a href="#services" class="mobile-nav-link">Services</a></li>
+        <li><a href="#packages" class="mobile-nav-link">Packages</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-gold mobile-cta">ENQUIRE NOW</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <!-- Delicate Floral Gold Decorative Elements -->
+      <svg class="floral-corner floral-top-left" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <path d="M12 180 C45 120, 75 75, 165 24" stroke="url(#goldGrad1)" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M38 128 C25 100, 48 82, 68 95 C56 112, 46 122, 38 128Z" stroke="url(#goldGrad1)" stroke-width="1" fill="rgba(212,175,55,0.08)"/>
+        <path d="M74 90 C62 62, 92 48, 108 66 C94 80, 82 86, 74 90Z" stroke="url(#goldGrad1)" stroke-width="1" fill="rgba(183,110,121,0.08)"/>
+        <path d="M114 58 C110 34, 138 24, 148 44 C132 54, 122 57, 114 58Z" stroke="url(#goldGrad1)" stroke-width="1" fill="rgba(212,175,55,0.08)"/>
+        <circle cx="168" cy="24" r="3" fill="#D4AF37" opacity="0.7"/>
+        <circle cx="90" cy="115" r="2" fill="#B76E79" opacity="0.6"/>
+        <defs>
+          <linearGradient id="goldGrad1" x1="0" y1="0" x2="220" y2="220">
+            <stop offset="0%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#B76E79"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Copy -->
+        <div class="hero-content reveal-up">
+          <div class="hero-eyebrow">
+            <span class="gold-line"></span>
+            <span>WEDDING PHOTOGRAPHY &amp; FILMS</span>
+            <span class="gold-line"></span>
+          </div>
+
+          <h1 class="hero-title">
+            &ldquo;Every Love Story Deserves to Be Remembered&rdquo;
+          </h1>
+
+          <p class="hero-subtitle">
+            &ldquo;Capturing your most beautiful moments, forever.&rdquo;
+          </p>
+
+          <p class="hero-description">
+            From sacred Muhurtham rituals to candid laughter beneath golden lights, Pugal Studio in Valappadi crafts timeless South Indian wedding imagery and heirloom cinema.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#our-work" class="btn btn-gold btn-lg">EXPLORE OUR WORK</a>
+            <a href="#packages" class="btn btn-outline-gold btn-lg">VIEW PACKAGES</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-pill">
+              <span class="highlight-num">100%</span>
+              <span class="highlight-label">Real Studio Portfolio</span>
+            </div>
+            <div class="highlight-divider" aria-hidden="true"></div>
+            <div class="highlight-pill">
+              <span class="highlight-num">4K</span>
+              <span class="highlight-label">Cinema &amp; Drone</span>
+            </div>
+            <div class="highlight-divider" aria-hidden="true"></div>
+            <div class="highlight-pill">
+              <span class="highlight-num">Valappadi</span>
+              <span class="highlight-label">Tamil Nadu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right South Indian Bride & Groom Original Photograph -->
+        <div class="hero-visual reveal-fade">
+          <div class="hero-frame-outer">
+            <div class="hero-frame-inner">
+              <img
+                src="{{ url_for('static', filename=studio.hero_image) }}"
+                alt="South Indian Bride and Groom — Original Pugal Studio Wedding Photograph"
+                class="hero-main-img"
+              />
+              <div class="hero-pink-overlay" aria-hidden="true"></div>
+              <div class="hero-gold-corner tl" aria-hidden="true"></div>
+              <div class="hero-gold-corner tr" aria-hidden="true"></div>
+              <div class="hero-gold-corner bl" aria-hidden="true"></div>
+              <div class="hero-gold-corner br" aria-hidden="true"></div>
+            </div>
+
+            <!-- Floating Original Detail Vignette -->
+            <div class="hero-floating-badge">
+              <div class="floating-thumb">
+                <img
+                  src="{{ url_for('static', filename='images/traditional/trad-32.jpg') }}"
+                  alt="Traditional South Indian Wedding Garlands — Pugal Studio"
+                />
+              </div>
+              <div class="floating-meta">
+                <span class="floating-kicker">ORIGINAL STUDIO FRAME</span>
+                <strong class="floating-title">Muhurtham &amp; Reception</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-divider" aria-hidden="true">
+        <span class="divider-wing"></span>
+        <svg viewBox="0 0 36 20" width="28" height="16" fill="none">
+          <path d="M18 2 C21 8, 27 10, 34 10 C27 10, 21 12, 18 18 C15 12, 9 10, 2 10 C9 10, 15 8, 18 2Z" stroke="#D4AF37" stroke-width="1.3" fill="rgba(212,175,55,0.2)"/>
+        </svg>
+        <span class="divider-wing"></span>
+      </div>
+    </section>
+
+    <!-- 3. PHOTOGRAPHY CATEGORY SECTION -->
+    <section id="categories" class="categories-section section-pad">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">CURATED COLLECTIONS</span>
+          <h2 class="section-title">&ldquo;Moments That Last Forever&rdquo;</h2>
+          <div class="section-ornament" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+          <p class="section-lead">
+            Explore authentic Pugal Studio wedding celebrations — click any collection below to view our original studio photographs, films, and handcrafted albums.
+          </p>
+        </div>
+
+        <div class="category-grid">
+          {% for cat in categories %}
+          <article class="category-card reveal-up" style="--delay: {{ loop.index0 * 0.08 }}s">
+            <a href="#our-work" class="category-media-link" data-category-jump="{{ cat.id }}">
+              <div class="category-media">
+                <img
+                  src="{{ url_for('static', filename=cat.cover) }}"
+                  alt="{{ cat.title }} — Original Pugal Studio Photograph"
+                  loading="lazy"
+                />
+                <div class="category-vignette"></div>
+                <span class="category-badge">{{ cat.badge }}</span>
+              </div>
+            </a>
+            <div class="category-body">
+              <span class="category-label-pill">{{ cat.title }}</span>
+              <p class="category-sub">{{ cat.subtitle }}</p>
+              <div class="category-actions">
+                <button type="button" class="btn-text-gold" data-category-jump="{{ cat.id }}">
+                  Browse Collection &rarr;
+                </button>
+                <a href="{{ cat.sample_url }}" target="_blank" rel="noopener noreferrer" class="sample-external-link" title="Open original Pugal Studio sample page">
+                  Original Sample &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE PORTFOLIO SHOWCASE (OUR WORK) -->
+    <section id="our-work" class="portfolio-section section-pad">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">ORIGINAL STUDIO GALLERY</span>
+          <h2 class="section-title">Captured With Heart &amp; Heritage</h2>
+          <div class="section-ornament" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+          <p class="section-lead">
+            Every photograph and film below is retrieved directly from Pugal Studio&rsquo;s real wedding archive in Valappadi.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="portfolio-controls">
+          <div class="portfolio-tabs" role="tablist" aria-label="Portfolio Categories">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="traditional">
+              Traditional Photography <span class="tab-count">({{ total_traditional }})</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="candid">
+              Candid Photography <span class="tab-count">({{ total_candid }})</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="films">
+              Wedding Films <span class="tab-count">({{ films|length }})</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="albums">
+              Album Stories <span class="tab-count">({{ albums_pdf|length }})</span>
+            </button>
+          </div>
+
+          <a
+            href="{{ sample_links.traditional }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-gold btn-sm"
+            id="activeSampleExternal"
+          >
+            Open Original Google Sites Sample &#8599;
+          </a>
+        </div>
+
+        <!-- Tab Panel: Traditional Photography -->
+        <div class="tab-panel active" id="panel-traditional" role="tabpanel">
+          <div class="photo-masonry" id="grid-traditional">
+            {% for photo in initial_traditional %}
+            <figure class="gallery-item" data-lightbox-src="{{ url_for('static', filename=photo.src) }}" data-lightbox-alt="{{ photo.alt }}" data-category="traditional">
+              <img src="{{ url_for('static', filename=photo.src) }}" alt="{{ photo.alt }}" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-tag">Traditional</span>
+                <span class="gallery-zoom-icon" aria-hidden="true">&#x2922;</span>
+              </figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+          {% if total_traditional > initial_traditional|length %}
+          <div class="load-more-wrap">
+            <button type="button" class="btn btn-outline-gold load-more-btn" data-category="traditional" data-offset="{{ initial_traditional|length }}" data-total="{{ total_traditional }}">
+              Load More Traditional Photos ({{ total_traditional - initial_traditional|length }} remaining)
+            </button>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Tab Panel: Candid Photography -->
+        <div class="tab-panel" id="panel-candid" role="tabpanel" hidden>
+          <div class="photo-masonry" id="grid-candid">
+            {% for photo in initial_candid %}
+            <figure class="gallery-item" data-lightbox-src="{{ url_for('static', filename=photo.src) }}" data-lightbox-alt="{{ photo.alt }}" data-category="candid">
+              <img src="{{ url_for('static', filename=photo.src) }}" alt="{{ photo.alt }}" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-tag">Candid</span>
+                <span class="gallery-zoom-icon" aria-hidden="true">&#x2922;</span>
+              </figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+          {% if total_candid > initial_candid|length %}
+          <div class="load-more-wrap">
+            <button type="button" class="btn btn-outline-gold load-more-btn" data-category="candid" data-offset="{{ initial_candid|length }}" data-total="{{ total_candid }}">
+              Load More Candid Photos ({{ total_candid - initial_candid|length }} remaining)
+            </button>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Tab Panel: Wedding Films -->
+        <div class="tab-panel" id="panel-films" role="tabpanel" hidden>
+          <div class="films-grid">
+            {% for film in films %}
+            <article class="film-card">
+              <div class="film-thumb-wrap" data-video-embed="{{ film.embed_url }}" data-video-title="{{ film.title }}">
+                <img src="{{ url_for('static', filename=film.thumb) }}" alt="{{ film.title }} — Pugal Studio Wedding Film" loading="lazy" />
+                <div class="film-overlay">
+                  <button type="button" class="play-btn" aria-label="Play {{ film.title }}">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                      <polygon points="6 3 20 12 6 21 6 3"/>
+                    </svg>
+                  </button>
+                </div>
+                <span class="film-badge">Candid Videography</span>
+              </div>
+              <div class="film-info">
+                <h3 class="film-title">{{ film.title }}</h3>
+                <div class="film-links">
+                  <button type="button" class="btn-text-gold" data-video-embed="{{ film.embed_url }}" data-video-title="{{ film.title }}">
+                    Watch Film &rarr;
+                  </button>
+                  <a href="{{ film.watch_url }}" target="_blank" rel="noopener noreferrer" class="sample-external-link">
+                    YouTube &#8599;
+                  </a>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Tab Panel: Album Stories -->
+        <div class="tab-panel" id="panel-albums" role="tabpanel" hidden>
+          <div class="albums-showcase">
+            <div class="album-pdf-grid">
+              {% for alb in albums_pdf %}
+              <article class="album-pdf-card">
+                <div class="album-pdf-cover">
+                  <img
+                    src="{{ url_for('static', filename='images/candid/cand-40.jpg' if loop.index == 1 else 'images/candid/cand-38.jpg') }}"
+                    alt="{{ alb.title }} — Pugal Studio"
+                    loading="lazy"
+                  />
+                  <div class="album-pdf-ribbon">12&times;36 Luxury Print</div>
+                </div>
+                <div class="album-pdf-body">
+                  <span class="section-eyebrow">ORIGINAL STUDIO ALBUM</span>
+                  <h3>{{ alb.title }}</h3>
+                  <p>Browse our authentic high-resolution layflat wedding album design prepared for Pugal Studio couples.</p>
+                  <div class="album-pdf-actions">
+                    <button
+                      type="button"
+                      class="btn btn-gold btn-sm"
+                      data-album-preview="{{ alb.preview_url }}"
+                      data-album-title="{{ alb.title }}"
+                    >
+                      Preview Full Album
+                    </button>
+                    <a href="{{ alb.view_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">
+                      Open in Drive &#8599;
+                    </a>
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+
+            <h3 class="spreads-heading">Featured Album Page Spreads</h3>
+            <div class="spreads-grid">
+              {% for spread in album_spreads %}
+              <figure class="gallery-item spread-card" data-lightbox-src="{{ url_for('static', filename=spread.src) }}" data-lightbox-alt="{{ spread.alt }}" data-category="albums">
+                <img src="{{ url_for('static', filename=spread.src) }}" alt="{{ spread.alt }}" loading="lazy" />
+                <figcaption class="gallery-overlay">
+                  <span class="gallery-tag">{{ spread.title }}</span>
+                  <span class="gallery-zoom-icon" aria-hidden="true">&#x2922;</span>
+                </figcaption>
+              </figure>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES & ADD-ONS SECTION -->
+    <section id="services" class="services-section section-pad">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">CRAFT &amp; SPECIALTIES</span>
+          <h2 class="section-title">Signature Wedding Services</h2>
+          <div class="section-ornament" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+          <p class="section-lead">
+            Tailored photography, cinematic videography, aerial drone coverage, and live streaming for grand South Indian celebrations.
+          </p>
+        </div>
+
+        <div class="services-pillars">
+          <article class="pillar-card reveal-up">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <h3>Traditional &amp; Candid</h3>
+            <p>Dedicated traditional crews preserve every sacred ritual and family portrait while candid artists capture fleeting emotion.</p>
+          </article>
+
+          <article class="pillar-card reveal-up">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </div>
+            <h3>Cinematic Films &amp; Reels</h3>
+            <p>Teasers, invitation video reels, highlight films, and full-length edited coverage delivered on a 64 GB HD pendrive.</p>
+          </article>
+
+          <article class="pillar-card reveal-up">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <h3>Heirloom Print Suites</h3>
+            <p>12&times;36 &amp; 16&times;24 layflat albums, mini albums, custom calendars, and 12&times;18 framed family keepsakes.</p>
+          </article>
+
+          <article class="pillar-card reveal-up">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+              </svg>
+            </div>
+            <h3>Drone, LED Wall &amp; Live</h3>
+            <p>Elevate grand receptions with Helicam aerial shots, 10&times;8 LED wall displays, and seamless live streaming.</p>
+          </article>
+        </div>
+
+        <!-- Add-On Services Menu from Studio Brochure -->
+        <div class="addons-panel reveal-up">
+          <div class="addons-header">
+            <span class="section-eyebrow">BESPOKE ENHANCEMENTS</span>
+            <h3>Add-On Services</h3>
+          </div>
+          <div class="addons-grid">
+            {% for item in addons %}
+            <div class="addon-row">
+              <div class="addon-name">
+                <span class="addon-bullet" aria-hidden="true">✦</span>
+                <span>{{ item.name }}</span>
+              </div>
+              <div class="addon-price">
+                <strong>{{ item.price }}</strong>
+                <small>{{ item.unit }}</small>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WEDDING PACKAGES SECTION -->
+    <section id="packages" class="packages-section section-pad">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">TRANSPARENT COLLECTIONS</span>
+          <h2 class="section-title">Wedding Photography Packages</h2>
+          <div class="section-ornament" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+          <p class="section-lead">
+            Thoughtfully crafted collections for Day 1 evening rituals through Day 2 morning Muhurtham and afternoon Reception.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+          {% for pkg in packages %}
+          <article class="package-card {% if pkg.featured %}package-featured{% endif %} reveal-up">
+            {% if pkg.featured %}
+            <div class="package-ribbon">MOST POPULAR LUXURY</div>
+            {% endif %}
+
+            <div class="package-head">
+              <span class="package-tier">{{ pkg.tier }}</span>
+              <h3 class="package-name">{{ pkg.name }}</h3>
+              <div class="package-price">{{ pkg.price }}</div>
+            </div>
+
+            <div class="package-divider" aria-hidden="true"></div>
+
+            <div class="package-block">
+              <h4>Photography &amp; Videography</h4>
+              <ul class="package-list crew-list">
+                {% for line in pkg.coverage %}
+                <li><span>✦</span> {{ line }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <div class="package-block">
+              <h4>Luxury Deliverables &amp; Outputs</h4>
+              <ul class="package-list">
+                {% for out in pkg.outputs %}
+                <li><span>&#10003;</span> {{ out }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <div class="package-foot">
+              <button
+                type="button"
+                class="btn {% if pkg.featured %}btn-gold{% else %}btn-outline-gold{% endif %} btn-block select-package-btn"
+                data-package-choice="{{ pkg.name }} ({{ pkg.price }})"
+              >
+                BOOK {{ pkg.name|upper }}
+              </button>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <p class="package-note">
+          <strong>NOTE:</strong> Packages cover a regular wedding from Day 1 evening through Day 2 morning Muhurtham and afternoon Reception. Custom multi-day destination quotes are available on request.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT & ENQUIRY SECTION -->
+    <section id="contact" class="contact-section section-pad">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-card reveal-up">
+            <span class="section-eyebrow">RESERVE YOUR WEDDING DATES</span>
+            <h2 class="contact-heading">Begin Your Forever With Pugal Studio</h2>
+            <p class="contact-copy">
+              Visit our studio in Valappadi or send us your wedding date and venue details. We respond promptly with date availability and custom recommendations.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Studio Address</strong>
+                  <span>{{ studio.full_location }}</span>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Direct Call &amp; WhatsApp</strong>
+                  <a href="tel:+91{{ studio.phone }}">{{ studio.phone_display }}</a>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Original Sample Portals</strong>
+                  <div class="sample-portal-links">
+                    <a href="{{ sample_links.traditional }}" target="_blank" rel="noopener noreferrer">Traditional</a> &bull;
+                    <a href="{{ sample_links.candid }}" target="_blank" rel="noopener noreferrer">Candid</a> &bull;
+                    <a href="{{ sample_links.films }}" target="_blank" rel="noopener noreferrer">Films</a> &bull;
+                    <a href="{{ sample_links.albums }}" target="_blank" rel="noopener noreferrer">Albums</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/{{ studio.whatsapp_number }}?text=Hello%20Pugal%20Studio%20Valappadi%2C%20I%20would%20like%20to%20enquire%20about%20wedding%20photography%20packages."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              Chat Directly on WhatsApp &#8599;
+            </a>
+          </div>
+
+          <div class="contact-form-card reveal-up">
+            <h3>Wedding Enquiry Form</h3>
+            <form id="enquiryForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="enqName">Bride / Groom / Your Name *</label>
+                  <input type="text" id="enqName" name="name" placeholder="e.g. Karthik &amp; Divya" required />
+                </div>
+                <div class="form-group">
+                  <label for="enqPhone">Phone / WhatsApp Number *</label>
+                  <input type="tel" id="enqPhone" name="phone" placeholder="e.g. 98765 43210" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="enqDate">Muhurtham / Event Date</label>
+                  <input type="date" id="enqDate" name="event_date" />
+                </div>
+                <div class="form-group">
+                  <label for="enqLocation">Wedding Venue / Town</label>
+                  <input type="text" id="enqLocation" name="location" placeholder="e.g. Valappadi, Salem" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="enqPackage">Preferred Package</label>
+                <select id="enqPackage" name="package">
+                  <option value="">Select a Wedding Package</option>
+                  {% for pkg in packages %}
+                  <option value="{{ pkg.name }} ({{ pkg.price }})">{{ pkg.name }} — {{ pkg.price }}</option>
+                  {% endfor %}
+                  <option value="Custom Bespoke Package">Custom Bespoke Package + Add-ons</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="enqMessage">Tell Us About Your Celebration</label>
+                <textarea id="enqMessage" name="message" rows="3" placeholder="Reception details, pre-wedding shoot ideas, drone/LED wall add-ons..."></textarea>
+              </div>
+
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-gold btn-block" id="submitEnquiryBtn">
+                  SUBMIT ENQUIRY
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. PROFESSIONAL LUXURY FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <img src="{{ url_for('static', filename=studio.logo_image) }}" alt="Pugal Studio Logo" class="footer-crest" />
+            <div>
+              <span class="footer-brand-name">PUGAL STUDIO</span>
+              <span class="footer-brand-sub">VALAPPADI &bull; TAMIL NADU</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            &ldquo;Capture Your Special Moments Beautifully.&rdquo; Crafting timeless South Indian wedding photography, candid stories, and heirloom albums.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#our-work">Our Work</a></li>
+            <li><a href="#services">Services &amp; Add-Ons</a></li>
+            <li><a href="#packages">Wedding Packages</a></li>
+            <li><a href="#contact">Enquire Now</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Original Sample Galleries</h4>
+          <ul>
+            <li><a href="{{ sample_links.traditional }}" target="_blank" rel="noopener noreferrer">Traditional Photography &#8599;</a></li>
+            <li><a href="{{ sample_links.candid }}" target="_blank" rel="noopener noreferrer">Candid Photography &#8599;</a></li>
+            <li><a href="{{ sample_links.films }}" target="_blank" rel="noopener noreferrer">Candid Videography &#8599;</a></li>
+            <li><a href="{{ sample_links.albums }}" target="_blank" rel="noopener noreferrer">Album Samples &#8599;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Studio Contact</h4>
+          <p class="footer-contact-line">Valappadi, Salem District</p>
+          <p class="footer-contact-line">Cell: <a href="tel:+91{{ studio.phone }}">{{ studio.phone }}</a></p>
+          <a href="#contact" class="btn btn-outline-gold btn-sm footer-btn">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Pugal Studio, Valappadi. All Rights Reserved.</p>
+        <p class="footer-credit">Luxury South Indian Wedding Photography &amp; Films</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Original Studio Photos -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Photograph Lightbox" hidden>
+    <button type="button" class="modal-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous Photograph">&#8249;</button>
+    <div class="lightbox-stage">
+      <img src="" alt="" id="lightboxImage" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next Photograph">&#8250;</button>
+  </div>
+
+  <!-- Media Modal for Wedding Films & Album PDF Previews -->
+  <div class="modal-backdrop" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle" hidden>
+    <div class="media-modal-box">
+      <div class="media-modal-header">
+        <h3 id="mediaModalTitle">Pugal Studio Feature</h3>
+        <button type="button" class="modal-close-inline" id="mediaModalClose" aria-label="Close Preview">&times;</button>
+      </div>
+      <div class="media-modal-frame-wrap">
+        <iframe id="mediaModalFrame" src="" title="Pugal Studio Media Preview" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.PUGAL_SAMPLE_LINKS = {{ sample_links | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
