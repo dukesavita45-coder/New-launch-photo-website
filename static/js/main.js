@@ -277,6 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const submitBtn = document.getElementById("submitEnquiryBtn");
 
 
+
 if (enquiryForm) {
   enquiryForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -292,9 +293,6 @@ if (enquiryForm) {
       package: document.getElementById("enqPackage").value,
       message: document.getElementById("enqMessage").value.trim(),
     };
-
-    // Open WhatsApp tab immediately to avoid popup blocking
-    const whatsappWindow = window.open("about:blank", "_blank");
 
     submitBtn.disabled = true;
     submitBtn.textContent = "SENDING ENQUIRY...";
@@ -328,26 +326,19 @@ Please contact the customer. Thank you!
       const whatsappURL =
         `https://wa.me/918526819404?text=${encodeURIComponent(whatsappMessage)}`;
 
-      if (whatsappWindow) {
-        whatsappWindow.location.href = whatsappURL;
-      }
-
       formFeedback.textContent = data.message;
       formFeedback.classList.add("success");
       formFeedback.hidden = false;
-
+      
       enquiryForm.reset();
+      window.location.href = whatsappURL;
 
     } catch (err) {
-      if (whatsappWindow) {
-        whatsappWindow.close();
-      }
-
       formFeedback.textContent = err.message;
       formFeedback.classList.add("error");
       formFeedback.hidden = false;
 
-    } finally {
+        } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "SUBMIT ENQUIRY";
     }
