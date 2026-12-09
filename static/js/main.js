@@ -276,54 +276,81 @@ document.addEventListener("DOMContentLoaded", () => {
   const formFeedback = document.getElementById("formFeedback");
   const submitBtn = document.getElementById("submitEnquiryBtn");
 
-  if (enquiryForm) {
-    enquiryForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      formFeedback.hidden = true;
-      formFeedback.className = "form-feedback";
 
-      const payload = {
-        name: document.getElementById("enqName").value.trim(),
-        phone: document.getElementById("enqPhone").value.trim(),
-        event_date: document.getElementById("enqDate").value,
-        location: document.getElementById("enqLocation").value.trim(),
-        package: document.getElementById("enqPackage").value,
-        message: document.getElementById("enqMessage").value.trim(),
-      };
+if (enquiryForm) {
+  enquiryForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "SENDING ENQUIRY...";
+    formFeedback.hidden = true;
+    formFeedback.className = "form-feedback";
 
-      try {
-        const res = await fetch("/api/enquire", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
+    const payload = {
+      name: document.getElementById("enqName").value.trim(),
+      phone: document.getElementById("enqPhone").value.trim(),
+      event_date: document.getElementById("enqDate").value,
+      location: document.getElementById("enqLocation").value.trim(),
+      package: document.getElementById("enqPackage").value,
+      message: document.getElementById("enqMessage").value.trim(),
+    };
 
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "Please check your details and try again.");
-        }
+    // Open WhatsApp tab immediately to avoid popup blocking
+    const whatsappWindow = window.open("about:blank", "_blank");
 
-        formFeedback.textContent = data.message;
-        formFeedback.classList.add("success");
-        formFeedback.hidden = false;
-        enquiryForm.reset();
-      } catch (err) {
-        formFeedback.textContent = err.message;
-        formFeedback.classList.add("error");
-        formFeedback.hidden = false;
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "SUBMIT ENQUIRY";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "SENDING ENQUIRY...";
+
+    try {
+      const res = await fetch("/api/enquire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Please check your details and try again.");
       }
-    });
-  }
 
-  // Footer Year
-  const yearEl = document.getElementById("currentYear");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+      const whatsappMessage = `
+New Wedding Enquiry - Pugal Studio
+
+Name: ${payload.name}
+Phone: ${payload.phone}
+Event Date: ${payload.event_date}
+Location: ${payload.location}
+Package: ${payload.package}
+Message: ${payload.message}
+
+Please contact the customer. Thank you!
+      `;
+
+      const whatsappURL =
+        `https://wa.me/918526819404?text=${encodeURIComponent(whatsappMessage)}`;
+
+      if (whatsappWindow) {
+        whatsappWindow.location.href = whatsappURL;
+      }
+
+      formFeedback.textContent = data.message;
+      formFeedback.classList.add("success");
+      formFeedback.hidden = false;
+
+      enquiryForm.reset();
+
+    } catch (err) {
+      if (whatsappWindow) {
+        whatsappWindow.close();
+      }
+
+      formFeedback.textContent = err.message;
+      formFeedback.classList.add("error");
+      formFeedback.hidden = false;
+
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "SUBMIT ENQUIRY";
+    }
+  });
+}
 });
