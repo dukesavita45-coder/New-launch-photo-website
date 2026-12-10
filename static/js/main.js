@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
       header.classList.remove("scrolled");
     }
   };
+
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
@@ -38,22 +39,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 3. Active Section Highlighting
   const sections = document.querySelectorAll("main section[id]");
+
   const navObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+
         const id = entry.target.getAttribute("id");
+
         navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${id}`
+          );
         });
       });
     },
     { rootMargin: "-35% 0px -55% 0px" }
   );
+
   sections.forEach((sec) => navObserver.observe(sec));
 
   // 4. Reveal Animations on Scroll
   const revealEls = document.querySelectorAll(".reveal-up, .reveal-fade");
+
   const revealObserver = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -65,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { threshold: 0.1 }
   );
+
   revealEls.forEach((el) => revealObserver.observe(el));
 
   // 5. Portfolio Tab Switching + Category Card Jump
@@ -81,7 +91,11 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.hidden = !isMatch;
     });
 
-    if (externalSampleLink && window.PUGAL_SAMPLE_LINKS && window.PUGAL_SAMPLE_LINKS[tabId]) {
+    if (
+      externalSampleLink &&
+      window.PUGAL_SAMPLE_LINKS &&
+      window.PUGAL_SAMPLE_LINKS[tabId]
+    ) {
       externalSampleLink.href = window.PUGAL_SAMPLE_LINKS[tabId];
     }
   }
@@ -93,9 +107,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-category-jump]").forEach((trigger) => {
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
+
       const targetTab = trigger.dataset.categoryJump;
       activateTab(targetTab);
+
       const workSection = document.getElementById("our-work");
+
       if (workSection) {
         workSection.scrollIntoView({ behavior: "smooth" });
       }
@@ -108,23 +125,32 @@ document.addEventListener("DOMContentLoaded", () => {
       const category = btn.dataset.category;
       const offset = parseInt(btn.dataset.offset || "12", 10);
       const originalText = btn.textContent;
+
       btn.disabled = true;
       btn.textContent = "Loading Original Photos...";
 
       try {
-        const res = await fetch(`/api/gallery/${category}?offset=${offset}&limit=12`);
+        const res = await fetch(
+          `/api/gallery/${category}?offset=${offset}&limit=12`
+        );
+
         if (!res.ok) throw new Error("Failed to load gallery");
+
         const data = await res.json();
         const grid = document.getElementById(`grid-${category}`);
-        const tagLabel = category === "traditional" ? "Traditional" : "Candid";
+        const tagLabel =
+          category === "traditional" ? "Traditional" : "Candid";
 
         data.items.forEach((photo) => {
           const fig = document.createElement("figure");
           fig.className = "gallery-item";
+
           const imgUrl = `/static/${photo.src}`;
+
           fig.dataset.lightboxSrc = imgUrl;
           fig.dataset.lightboxAlt = photo.alt;
           fig.dataset.category = category;
+
           fig.innerHTML = `
             <img src="${imgUrl}" alt="${photo.alt}" loading="lazy" />
             <figcaption class="gallery-overlay">
@@ -132,10 +158,12 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="gallery-zoom-icon" aria-hidden="true">&#x2922;</span>
             </figcaption>
           `;
+
           grid.appendChild(fig);
         });
 
         const nextOffset = offset + data.items.length;
+
         if (data.has_more) {
           btn.dataset.offset = String(nextOffset);
           btn.disabled = false;
@@ -163,11 +191,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showLightboxAt(index) {
     if (!lightboxItems.length) return;
-    lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+
+    lightboxIndex =
+      (index + lightboxItems.length) % lightboxItems.length;
+
     const item = lightboxItems[lightboxIndex];
+
     lightboxImage.src = item.src;
     lightboxImage.alt = item.alt;
-    lightboxCaption.textContent = `${item.alt} (${lightboxIndex + 1} / ${lightboxItems.length})`;
+
+    lightboxCaption.textContent =
+      `${item.alt} (${lightboxIndex + 1} / ${lightboxItems.length})`;
+
     lightboxModal.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -180,21 +215,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("click", (e) => {
     const galleryCard = e.target.closest(".gallery-item");
+
     if (galleryCard) {
       const cat = galleryCard.dataset.category;
-      const allInCat = Array.from(document.querySelectorAll(`.gallery-item[data-category="${cat}"]`));
+
+      const allInCat = Array.from(
+        document.querySelectorAll(
+          `.gallery-item[data-category="${cat}"]`
+        )
+      );
+
       lightboxItems = allInCat.map((el) => ({
         src: el.dataset.lightboxSrc,
         alt: el.dataset.lightboxAlt,
       }));
+
       const clickedIndex = allInCat.indexOf(galleryCard);
+
       showLightboxAt(Math.max(0, clickedIndex));
     }
   });
 
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxPrev) lightboxPrev.addEventListener("click", () => showLightboxAt(lightboxIndex - 1));
-  if (lightboxNext) lightboxNext.addEventListener("click", () => showLightboxAt(lightboxIndex + 1));
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", () =>
+      showLightboxAt(lightboxIndex - 1)
+    );
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener("click", () =>
+      showLightboxAt(lightboxIndex + 1)
+    );
+  }
+
   if (lightboxModal) {
     lightboxModal.addEventListener("click", (e) => {
       if (e.target === lightboxModal) closeLightbox();
@@ -222,18 +279,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("click", (e) => {
     const videoTrigger = e.target.closest("[data-video-embed]");
+
     if (videoTrigger) {
-      openMediaModal(videoTrigger.dataset.videoEmbed, videoTrigger.dataset.videoTitle);
+      openMediaModal(
+        videoTrigger.dataset.videoEmbed,
+        videoTrigger.dataset.videoTitle
+      );
       return;
     }
 
     const albumTrigger = e.target.closest("[data-album-preview]");
+
     if (albumTrigger) {
-      openMediaModal(albumTrigger.dataset.albumPreview, albumTrigger.dataset.albumTitle);
+      openMediaModal(
+        albumTrigger.dataset.albumPreview,
+        albumTrigger.dataset.albumTitle
+      );
     }
   });
 
-  if (mediaModalClose) mediaModalClose.addEventListener("click", closeMediaModal);
+  if (mediaModalClose) {
+    mediaModalClose.addEventListener("click", closeMediaModal);
+  }
+
   if (mediaModal) {
     mediaModal.addEventListener("click", (e) => {
       if (e.target === mediaModal) closeMediaModal();
@@ -243,8 +311,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (!lightboxModal.hidden) {
       if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") showLightboxAt(lightboxIndex - 1);
-      if (e.key === "ArrowRight") showLightboxAt(lightboxIndex + 1);
+      if (e.key === "ArrowLeft") {
+        showLightboxAt(lightboxIndex - 1);
+      }
+      if (e.key === "ArrowRight") {
+        showLightboxAt(lightboxIndex + 1);
+      }
     } else if (!mediaModal.hidden && e.key === "Escape") {
       closeMediaModal();
     }
@@ -257,19 +329,27 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".select-package-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const choice = btn.dataset.packageChoice;
+
       if (packageSelect) {
-        const match = Array.from(packageSelect.options).find((opt) => opt.value === choice);
+        const match = Array.from(packageSelect.options).find(
+          (opt) => opt.value === choice
+        );
+
         if (match) packageSelect.value = choice;
       }
+
       const contactSection = document.getElementById("contact");
+
       if (contactSection) {
         contactSection.scrollIntoView({ behavior: "smooth" });
       }
+
       setTimeout(() => {
         if (nameInput) nameInput.focus({ preventScroll: true });
       }, 500);
     });
   });
+
   // 10. Enquiry Form Submission
   const enquiryForm = document.getElementById("enquiryForm");
   const formFeedback = document.getElementById("formFeedback");
@@ -309,9 +389,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const whatsappURL =
         `https://wa.me/918526819404?text=${encodeURIComponent(whatsappMessage)}`;
 
-      // Open a blank tab during the customer's submit click
-      const whatsappWindow = window.open("about:blank", "_blank");
-
       submitBtn.disabled = true;
       submitBtn.textContent = "SENDING ENQUIRY...";
 
@@ -336,18 +413,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         enquiryForm.reset();
 
-        if (whatsappWindow && !whatsappWindow.closed) {
-          whatsappWindow.location.href = whatsappURL;
-        } else {
-          formFeedback.textContent =
-            "Enquiry saved! Browser blocked WhatsApp opening. Please allow pop-ups.";
-        }
+        // Redirect to WhatsApp after successful enquiry save
+        window.location.href = whatsappURL;
 
       } catch (err) {
-        if (whatsappWindow && !whatsappWindow.closed) {
-          whatsappWindow.close();
-        }
-
         formFeedback.textContent = err.message;
         formFeedback.classList.add("error");
         formFeedback.hidden = false;
