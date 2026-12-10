@@ -270,78 +270,92 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 500);
     });
   });
-
   // 10. Enquiry Form Submission
   const enquiryForm = document.getElementById("enquiryForm");
   const formFeedback = document.getElementById("formFeedback");
   const submitBtn = document.getElementById("submitEnquiryBtn");
 
+  if (enquiryForm) {
+    enquiryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
+      if (submitBtn.disabled) return;
 
-if (enquiryForm) {
-  enquiryForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+      formFeedback.hidden = true;
+      formFeedback.className = "form-feedback";
 
-    formFeedback.hidden = true;
-    formFeedback.className = "form-feedback";
+      const payload = {
+        name: document.getElementById("enqName").value.trim(),
+        phone: document.getElementById("enqPhone").value.trim(),
+        event_date: document.getElementById("enqDate").value,
+        location: document.getElementById("enqLocation").value.trim(),
+        package: document.getElementById("enqPackage").value,
+        message: document.getElementById("enqMessage").value.trim(),
+      };
 
-    const payload = {
-      name: document.getElementById("enqName").value.trim(),
-      phone: document.getElementById("enqPhone").value.trim(),
-      event_date: document.getElementById("enqDate").value,
-      location: document.getElementById("enqLocation").value.trim(),
-      package: document.getElementById("enqPackage").value,
-      message: document.getElementById("enqMessage").value.trim(),
-    };
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "SENDING ENQUIRY...";
-
-    try {
-      const res = await fetch("/api/enquire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Please check your details and try again.");
-      }
-
-      const whatsappMessage = `
-New Wedding Enquiry - Pugal Studio
-
-Name: ${payload.name}
-Phone: ${payload.phone}
-Event Date: ${payload.event_date}
-Location: ${payload.location}
-Package: ${payload.package}
-Message: ${payload.message}
-
-Please contact the customer. Thank you!
-      `;
+      const whatsappMessage = [
+        "New Wedding Enquiry - Pugal Studio",
+        "",
+        `Name: ${payload.name}`,
+        `Phone: ${payload.phone}`,
+        `Event Date: ${payload.event_date}`,
+        `Location: ${payload.location}`,
+        `Package: ${payload.package}`,
+        `Message: ${payload.message}`,
+        "",
+        "Please contact the customer. Thank you!"
+      ].join("\n");
 
       const whatsappURL =
         `https://wa.me/918526819404?text=${encodeURIComponent(whatsappMessage)}`;
 
-      formFeedback.textContent = data.message;
-      formFeedback.classList.add("success");
-      formFeedback.hidden = false;
-      
-      enquiryForm.reset();
-      window.location.href = whatsappURL;
+      // Open a blank tab during the customer's submit click
+      const whatsappWindow = window.open("about:blank", "_blank");
 
-    } catch (err) {
-      formFeedback.textContent = err.message;
-      formFeedback.classList.add("error");
-      formFeedback.hidden = false;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SENDING ENQUIRY...";
 
-        } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "SUBMIT ENQUIRY";
-    }
-  });
-}
+      try {
+        const res = await fetch("/api/enquire", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(
+            data.error || "Please check your details and try again."
+          );
+        }
+
+        formFeedback.textContent = data.message;
+        formFeedback.classList.add("success");
+        formFeedback.hidden = false;
+
+        enquiryForm.reset();
+
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.location.href = whatsappURL;
+        } else {
+          formFeedback.textContent =
+            "Enquiry saved! Browser blocked WhatsApp opening. Please allow pop-ups.";
+        }
+
+      } catch (err) {
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.close();
+        }
+
+        formFeedback.textContent = err.message;
+        formFeedback.classList.add("error");
+        formFeedback.hidden = false;
+
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SUBMIT ENQUIRY";
+      }
+    });
+  }
 });
